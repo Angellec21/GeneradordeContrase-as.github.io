@@ -1,0 +1,416 @@
+/* ===================================
+   VARIABLES CSS - TEMA OSCURO
+=================================== */
+:root {
+    --bg-dark: #00121b;
+    --bg-darker: #000a0f;
+    --card-bg: #071726;
+    --card-hover: #0a1f2e;
+    --primary: #00bcd4;
+    --accent: #46e6b8;
+    --text: #e0f7fa;
+    --text-muted: #80deea;
+    --border: rgba(0, 188, 212, 0.2);
+    --shadow: rgba(0, 0, 0, 0.5);
+    --gradient-primary: linear-gradient(135deg, #00bcd4, #0097a7);
+    --gradient-accent: linear-gradient(135deg, #46e6b8, #00bcd4);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: var(--bg-dark);
+    color: var(--text);
+    min-height: 100vh;
+    padding: 2rem 1rem;
+}
+
+.container {
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.generator-card {
+    background: var(--card-bg);
+    border-radius: 20px;
+    padding: 2.5rem;
+    box-shadow: 0 20px 60px var(--shadow);
+    border: 1px solid var(--border);
+}
+
+h1 {
+    color: var(--primary);
+    text-align: center;
+    margin-bottom: 0.5rem;
+}
+
+.subtitle {
+    text-align: center;
+    color: var(--text-muted);
+    margin-bottom: 2rem;
+}
+
+.password-display {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+}
+
+#passwordOutput {
+    flex: 1;
+    padding: 1rem;
+    font-size: 1.2rem;
+    font-family: 'Courier New', monospace;
+    border: 2px solid var(--border);
+    border-radius: 10px;
+    background: var(--bg-darker);
+    color: var(--primary);
+    text-align: center;
+    transition: all 0.3s ease;
+}
+
+#passwordOutput:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(0, 188, 212, 0.1);
+}
+
+.btn-copy {
+    padding: 1rem 1.5rem;
+    background: var(--gradient-primary);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 1.5rem;
+    cursor: pointer;
+    transition: all 0.3s;
+    box-shadow: 0 4px 10px rgba(0, 188, 212, 0.3);
+}
+
+.btn-copy:hover {
+    transform: scale(1.05);
+    box-shadow: 0 6px 15px rgba(0, 188, 212, 0.5);
+}
+
+.strength-indicator {
+    height: 10px;
+    background: var(--bg-darker);
+    border-radius: 5px;
+    overflow: hidden;
+    margin-bottom: 0.5rem;
+    border: 1px solid var(--border);
+}
+
+.strength-bar {
+    height: 100%;
+    width: 0%;
+    transition: all 0.3s;
+    border-radius: 5px;
+}
+
+.strength-text {
+    text-align: center;
+    color: var(--text-muted);
+    font-weight: 600;
+    margin-bottom: 2rem;
+}
+
+.form-group {
+    margin-bottom: 2rem;
+}
+
+.form-group label {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 0.8rem;
+    color: var(--text);
+    font-weight: 600;
+}
+
+#lengthValue {
+    color: var(--primary);
+    font-size: 1.2rem;
+}
+
+input[type="range"] {
+    width: 100%;
+    height: 8px;
+    border-radius: 5px;
+    background: var(--bg-darker);
+    outline: none;
+    -webkit-appearance: none;
+    border: 1px solid var(--border);
+}
+
+input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: var(--gradient-primary);
+    cursor: pointer;
+    box-shadow: 0 2px 6px var(--shadow);
+}
+
+input[type="range"]::-moz-range-thumb {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: var(--gradient-primary);
+    cursor: pointer;
+    border: none;
+    box-shadow: 0 2px 6px var(--shadow);
+}
+
+.options-group {
+    margin-bottom: 2rem;
+}
+
+.options-group h3 {
+    color: var(--primary);
+    margin-bottom: 1rem;
+    border-bottom: 2px solid var(--border);
+    padding-bottom: 0.5rem;
+}
+
+.checkbox-label {
+    display: flex;
+    align-items: center;
+    padding: 0.8rem;
+    margin-bottom: 0.5rem;
+    background: var(--bg-darker);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.checkbox-label:hover {
+    background: var(--card-hover);
+    border-color: var(--primary);
+}
+
+.checkbox-label input {
+    margin-right: 1rem;
+    transform: scale(1.3);
+    cursor: pointer;
+    accent-color: var(--primary);
+}
+
+.checkbox-label span {
+    color: var(--text);
+}
+
+.btn-generate {
+    width: 100%;
+    padding: 1rem;
+    background: var(--gradient-accent);
+    color: var(--bg-dark);
+    border: none;
+    border-radius: 10px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+    margin-bottom: 2rem;
+    box-shadow: 0 4px 10px rgba(70, 230, 184, 0.2);
+}
+
+.btn-generate:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(70, 230, 184, 0.4);
+}
+
+.history-section {
+    border-top: 2px solid var(--border);
+    padding-top: 1.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.history-section h3 {
+    color: var(--primary);
+    margin-bottom: 1rem;
+}
+
+#historyList {
+    max-height: 200px;
+    overflow-y: auto;
+}
+
+.history-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.8rem;
+    background: var(--bg-darker);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    margin-bottom: 0.5rem;
+    font-family: 'Courier New', monospace;
+    transition: all 0.3s;
+}
+
+.history-item:hover {
+    border-color: var(--primary);
+    background: var(--card-hover);
+}
+
+.history-password {
+    flex: 1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    color: var(--primary);
+}
+
+.history-copy {
+    padding: 0.5rem 1rem;
+    background: var(--gradient-primary);
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    transition: all 0.3s;
+    box-shadow: 0 2px 6px rgba(0, 188, 212, 0.2);
+}
+
+.history-copy:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(0, 188, 212, 0.3);
+}
+
+.empty {
+    text-align: center;
+    color: var(--text-muted);
+    padding: 2rem;
+}
+
+.btn-clear {
+    width: 100%;
+    padding: 0.8rem;
+    background: transparent;
+    color: #ff9800;
+    border: 2px solid #ff9800;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 1rem;
+    transition: all 0.3s;
+}
+
+.btn-clear:hover {
+    background: #ff9800;
+    color: white;
+}
+
+.tips {
+    background: rgba(70, 230, 184, 0.1);
+    padding: 1.5rem;
+    border-radius: 10px;
+    border-left: 4px solid var(--accent);
+    margin-top: 1.5rem;
+}
+
+.tips h3 {
+    color: var(--accent);
+    margin-bottom: 1rem;
+}
+
+.tips ul {
+    margin-left: 1.5rem;
+}
+
+.tips li {
+    color: var(--text);
+    margin-bottom: 0.5rem;
+    line-height: 1.5;
+}
+
+.toast-container {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 10000;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    max-width: 400px;
+}
+
+.toast {
+    background: var(--card-bg);
+    color: var(--text);
+    padding: 16px 20px;
+    border-radius: 8px;
+    box-shadow: 0 8px 20px var(--shadow);
+    border-left: 4px solid var(--primary);
+    animation: slideInRight 0.22s ease-out;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 300px;
+}
+
+.toast.success {
+    border-left-color: var(--accent);
+    background: linear-gradient(135deg, var(--card-bg), rgba(70, 230, 184, 0.1));
+}
+
+.toast.warning {
+    border-left-color: #ff9800;
+    background: linear-gradient(135deg, var(--card-bg), rgba(255, 152, 0, 0.1));
+}
+
+.toast.hide {
+    animation: slideOutRight 0.22s ease-out forwards;
+}
+
+.toast-message {
+    flex: 1;
+    font-size: 0.95rem;
+    line-height: 1.4;
+}
+
+@keyframes slideInRight {
+    from {
+        transform: translateX(400px);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+@keyframes slideOutRight {
+    from {
+        transform: translateX(0);
+        opacity: 1;
+    }
+    to {
+        transform: translateX(400px);
+        opacity: 0;
+    }
+}
+
+@media (max-width: 600px) {
+    .generator-card {
+        padding: 1.5rem;
+    }
+    
+    .toast-container {
+        left: 20px;
+        right: 20px;
+        max-width: none;
+    }
+    
+    .toast {
+        min-width: auto;
+    }
+}
